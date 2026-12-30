@@ -99,6 +99,11 @@ caption {text-align:left;color:var(--ink);font-weight:600;font-size:.96rem;paddi
 th,td {padding:.7rem .9rem;border-bottom:1px solid var(--line);text-align:left}
 thead th {background:var(--fog);font-size:.89rem}
 tbody td:last-child {color:var(--teal)}
+.item+.item {margin-top:0;border-top:0}
+.board-fig {margin:1.4rem 0;padding:1.5rem 1rem;background:var(--fog);break-inside:avoid}
+.board-fig figcaption {margin-top:1rem}
+.board {display:block;width:min(100%,335px);margin:auto}
+.reader code {font-size:.8em;background:var(--fog);overflow-wrap:anywhere}
 @media (max-width:1040px){
   .hero {grid-template-columns:44% 1fr;gap:2%}
   .copy .actions {gap:.65rem .95rem}
