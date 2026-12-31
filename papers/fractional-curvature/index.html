@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A uniform curvature bound for the fractional Laplacian on the circle</title>
+<meta name="description" content="The first increment gives a positive lower bound for every number of positive Fourier modes, answering a conjecture of Fontes.">
+<link rel="canonical" href="https://fivefoldlantern.github.io/papers/fractional-curvature/">
+<link rel="icon" type="image/svg+xml" href="../../mark.svg">
+<link rel="stylesheet" href="../../style.css">
+<meta property="og:title" content="A uniform curvature bound for the fractional Laplacian on the circle">
+<meta property="og:description" content="The first increment gives a positive lower bound for every number of positive Fourier modes, answering a conjecture of Fontes.">
+<meta property="og:url" content="https://fivefoldlantern.github.io/papers/fractional-curvature/">
+<meta property="og:site_name" content="Fivefold Lantern">
+<meta property="og:type" content="article">
+<meta name="citation_title" content="A uniform curvature bound for the fractional Laplacian on the circle">
+<meta name="citation_author" content="Anonymous">
+<meta name="citation_publication_date" content="2026/12/31">
+<meta name="citation_pdf_url" content="https://fivefoldlantern.github.io/papers/fractional-curvature/fractional-curvature.pdf">
+<meta name="citation_abstract_html_url" content="https://fivefoldlantern.github.io/papers/fractional-curvature/">
+<meta name="citation_language" content="en">
+<meta name="citation_keywords" content="fractional Laplacian, Bakry–Émery curvature, fractional Brownian motion, Schur product, Lean 4">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "name": "A uniform curvature bound for the fractional Laplacian on the circle", "headline": "A uniform curvature bound for the fractional Laplacian on the circle", "author": {"@type": "Person", "name": "Anonymous"}, "datePublished": "2026-12-31", "inLanguage": "en", "url": "https://fivefoldlantern.github.io/papers/fractional-curvature/", "abstract": "For orders strictly between one and two, we prove that the curvature of the fractional Laplacian on positive Fourier modes stays positive as the number of modes grows. The optimal value decays linearly as the order approaches two. We also give a positive bound for arbitrary Fourier modes on a torus of any dimension.", "creativeWorkStatus": "Preprint", "keywords": ["fractional Laplacian", "Bakry–Émery curvature", "fractional Brownian motion", "Schur product", "Lean 4"], "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://fivefoldlantern.github.io/papers/fractional-curvature/fractional-curvature.pdf"}, "isRelatedTo": "https://github.com/FivefoldLantern/fractional-curvature", "citation": ["https://arxiv.org/pdf/2602.19192v2", "https://doi.org/10.1007/s00440-014-0552-1", "https://doi.org/10.3390/fractalfract6110620", "https://doi.org/10.1142/S0219199715500339"]}</script>
+</head><body>
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="wrap mast"><a class="brand" href="../../index.html"><img src="../../mark.svg" alt="" width="38" height="38">Fivefold Lantern</a>
+<nav aria-label="Site"><a href="../../index.html#papers">Papers</a><a href="../../index.html#about">About</a><a href="https://github.com/FivefoldLantern">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav></div></header>
+<main id="main" class="reader">
+<div class="paper-head">
+<a href="../../index.html#papers" class="back">All papers</a>
+<h1>A uniform curvature bound for the fractional Laplacian on the circle</h1>
+<p class="byline"><span>Anonymous</span><time datetime="2026-12-31">31 December 2026</time><span>Preprint</span></p>
+<div class="actions"><a href="fractional-curvature.pdf" class="control fill"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 13h6M9 17h4"/></svg>Read PDF · 5 pages</a><a href="https://github.com/FivefoldLantern/fractional-curvature/blob/main/formal/Curvature.lean" class="control"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6m-4-15-4 18"/></svg>Lean proof</a><a href="citation.bib" class="control"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 5H4v14h3m10 0h3V5h-3m-8 4h6m-6 6h6"/></svg>BibTeX</a></div></div>
+<section><h2>Abstract</h2><p class="abstract">For orders strictly between one and two, we prove that the curvature of the fractional Laplacian on positive Fourier modes stays positive as the number of modes grows. The optimal value decays linearly as the order approaches two. We also give a positive bound for arbitrary Fourier modes on a torus of any dimension.</p></section>
+<aside class="notice"><strong>Review status.</strong> AI tools generated the argument, manuscript and code. Human mathematical review and peer review are pending.</aside>
+<section id="bounds"><h2>What happens near order two?</h2>
+<p>Adding more Fourier modes gives the curvature more room to fall. For every fixed order γ between 1 and 2, the lower bound 2 − 2<sup>γ−1</sup> holds however many modes are used. Two modes already give an upper bound that falls to zero at the same linear rate as γ approaches 2.</p>
+<figure class="explore">
+<svg viewBox="0 0 452 343" role="img" aria-labelledby="curve-title curve-desc" style="display:block;width:100%;max-width:610px;margin:auto" xmlns="http://www.w3.org/2000/svg">
+<title id="curve-title">Bounds on positive-mode curvature</title>
+<desc id="curve-desc">For orders strictly between one and two the upper and lower bounds are both positive. Both approach zero linearly at order two. Six numerical examples with 300 modes lie inside the band.</desc>
+<g fill="#102843" font-size="16" font-family="system-ui,sans-serif">
+<rect x="26" y="16" width="21" height="13" fill="#b8e1d9" stroke="#00625d" stroke-width="1.4"/>
+<text x="56" y="28">Proved bounds</text>
+<circle cx="255" cy="22" r="5" fill="#973e16"/><text x="268" y="28">300 modes</text>
+<path d="M56 65H412M56 169H412M145 65V273M234 65V273M323 65V273M412 65V273" stroke="#b6cdd1" stroke-dasharray="4 4"/>
+<polygon points="56.00,65.00 59.56,66.45 63.12,67.90 66.68,69.37 70.24,70.85 73.80,72.34 77.36,73.83 80.92,75.34 84.48,76.86 88.04,78.39 91.60,79.93 95.16,81.48 98.72,83.04 102.28,84.61 105.84,86.20 109.40,87.79 112.96,89.40 116.52,91.01 120.08,92.64 123.64,94.28 127.20,95.93 130.76,97.59 134.32,99.26 137.88,100.95 141.44,102.65 145.00,104.36 148.56,106.08 152.12,107.81 155.68,109.55 159.24,111.31 162.80,113.08 166.36,114.86 169.92,116.65 173.48,118.46 177.04,120.28 180.60,122.11 184.16,123.95 187.72,125.81 191.28,127.68 194.84,129.56 198.40,131.46 201.96,133.37 205.52,135.29 209.08,137.22 212.64,139.17 216.20,141.14 219.76,143.11 223.32,145.10 226.88,147.11 230.44,149.12 234.00,151.16 237.56,153.20 241.12,155.26 244.68,157.34 248.24,159.43 251.80,161.53 255.36,163.65 258.92,165.78 262.48,167.93 266.04,170.09 269.60,172.27 273.16,174.46 276.72,176.67 280.28,178.89 283.84,181.13 287.40,183.39 290.96,185.66 294.52,187.94 298.08,190.25 301.64,192.56 305.20,194.90 308.76,197.25 312.32,199.61 315.88,202.00 319.44,204.40 323.00,206.81 326.56,209.25 330.12,211.70 330.67,212.08 333.68,214.16 337.24,216.65 340.80,219.15 344.36,221.67 347.92,224.20 351.48,226.76 355.04,229.33 358.60,231.92 362.16,234.53 365.72,237.15 369.28,239.80 372.84,242.46 376.40,245.14 379.96,247.84 383.52,250.56 387.08,253.30 390.64,256.05 394.20,258.83 397.76,261.62 401.32,264.44 404.88,267.27 408.44,270.13 412.00,273.00 412.00,273.00 408.44,261.59 404.88,250.41 401.32,239.46 397.76,228.74 394.20,218.25 390.64,207.98 387.08,197.92 383.52,188.08 379.96,178.45 376.40,169.03 372.84,159.81 369.28,150.79 365.72,141.97 362.16,133.34 358.60,124.91 355.04,116.66 351.48,108.59 347.92,100.71 344.36,93.01 340.80,85.48 337.24,78.12 333.68,70.94 330.67,65.00 330.12,65.00 326.56,65.00 323.00,65.00 319.44,65.00 315.88,65.00 312.32,65.00 308.76,65.00 305.20,65.00 301.64,65.00 298.08,65.00 294.52,65.00 290.96,65.00 287.40,65.00 283.84,65.00 280.28,65.00 276.72,65.00 273.16,65.00 269.60,65.00 266.04,65.00 262.48,65.00 258.92,65.00 255.36,65.00 251.80,65.00 248.24,65.00 244.68,65.00 241.12,65.00 237.56,65.00 234.00,65.00 230.44,65.00 226.88,65.00 223.32,65.00 219.76,65.00 216.20,65.00 212.64,65.00 209.08,65.00 205.52,65.00 201.96,65.00 198.40,65.00 194.84,65.00 191.28,65.00 187.72,65.00 184.16,65.00 180.60,65.00 177.04,65.00 173.48,65.00 169.92,65.00 166.36,65.00 162.80,65.00 159.24,65.00 155.68,65.00 152.12,65.00 148.56,65.00 145.00,65.00 141.44,65.00 137.88,65.00 134.32,65.00 130.76,65.00 127.20,65.00 123.64,65.00 120.08,65.00 116.52,65.00 112.96,65.00 109.40,65.00 105.84,65.00 102.28,65.00 98.72,65.00 95.16,65.00 91.60,65.00 88.04,65.00 84.48,65.00 80.92,65.00 77.36,65.00 73.80,65.00 70.24,65.00 66.68,65.00 63.12,65.00 59.56,65.00 56.00,65.00" fill="#b8e1d9" fill-opacity=".87"/>
+<polyline points="56.00,65.00 59.56,66.45 63.12,67.90 66.68,69.37 70.24,70.85 73.80,72.34 77.36,73.83 80.92,75.34 84.48,76.86 88.04,78.39 91.60,79.93 95.16,81.48 98.72,83.04 102.28,84.61 105.84,86.20 109.40,87.79 112.96,89.40 116.52,91.01 120.08,92.64 123.64,94.28 127.20,95.93 130.76,97.59 134.32,99.26 137.88,100.95 141.44,102.65 145.00,104.36 148.56,106.08 152.12,107.81 155.68,109.55 159.24,111.31 162.80,113.08 166.36,114.86 169.92,116.65 173.48,118.46 177.04,120.28 180.60,122.11 184.16,123.95 187.72,125.81 191.28,127.68 194.84,129.56 198.40,131.46 201.96,133.37 205.52,135.29 209.08,137.22 212.64,139.17 216.20,141.14 219.76,143.11 223.32,145.10 226.88,147.11 230.44,149.12 234.00,151.16 237.56,153.20 241.12,155.26 244.68,157.34 248.24,159.43 251.80,161.53 255.36,163.65 258.92,165.78 262.48,167.93 266.04,170.09 269.60,172.27 273.16,174.46 276.72,176.67 280.28,178.89 283.84,181.13 287.40,183.39 290.96,185.66 294.52,187.94 298.08,190.25 301.64,192.56 305.20,194.90 308.76,197.25 312.32,199.61 315.88,202.00 319.44,204.40 323.00,206.81 326.56,209.25 330.12,211.70 330.67,212.08 333.68,214.16 337.24,216.65 340.80,219.15 344.36,221.67 347.92,224.20 351.48,226.76 355.04,229.33 358.60,231.92 362.16,234.53 365.72,237.15 369.28,239.80 372.84,242.46 376.40,245.14 379.96,247.84 383.52,250.56 387.08,253.30 390.64,256.05 394.20,258.83 397.76,261.62 401.32,264.44 404.88,267.27 408.44,270.13 412.00,273.00" fill="none" stroke="#00625d" stroke-width="2.6"/>
+<polyline points="56.00,65.00 59.56,65.00 63.12,65.00 66.68,65.00 70.24,65.00 73.80,65.00 77.36,65.00 80.92,65.00 84.48,65.00 88.04,65.00 91.60,65.00 95.16,65.00 98.72,65.00 102.28,65.00 105.84,65.00 109.40,65.00 112.96,65.00 116.52,65.00 120.08,65.00 123.64,65.00 127.20,65.00 130.76,65.00 134.32,65.00 137.88,65.00 141.44,65.00 145.00,65.00 148.56,65.00 152.12,65.00 155.68,65.00 159.24,65.00 162.80,65.00 166.36,65.00 169.92,65.00 173.48,65.00 177.04,65.00 180.60,65.00 184.16,65.00 187.72,65.00 191.28,65.00 194.84,65.00 198.40,65.00 201.96,65.00 205.52,65.00 209.08,65.00 212.64,65.00 216.20,65.00 219.76,65.00 223.32,65.00 226.88,65.00 230.44,65.00 234.00,65.00 237.56,65.00 241.12,65.00 244.68,65.00 248.24,65.00 251.80,65.00 255.36,65.00 258.92,65.00 262.48,65.00 266.04,65.00 269.60,65.00 273.16,65.00 276.72,65.00 280.28,65.00 283.84,65.00 287.40,65.00 290.96,65.00 294.52,65.00 298.08,65.00 301.64,65.00 305.20,65.00 308.76,65.00 312.32,65.00 315.88,65.00 319.44,65.00 323.00,65.00 326.56,65.00 330.12,65.00 330.67,65.00 333.68,70.94 337.24,78.12 340.80,85.48 344.36,93.01 347.92,100.71 351.48,108.59 355.04,116.66 358.60,124.91 362.16,133.34 365.72,141.97 369.28,150.79 372.84,159.81 376.40,169.03 379.96,178.45 383.52,188.08 387.08,197.92 390.64,207.98 394.20,218.25 397.76,228.74 401.32,239.46 404.88,250.41 408.44,261.59 412.00,273.00" fill="none" stroke="#00625d" stroke-width="2.6"/>
+<path d="M56 60V273H418" stroke="#31475b" stroke-width="1.4" fill="none"/>
+<g fill="#973e16" stroke="#fff" stroke-width="1.3">
+<circle cx="145.00" cy="69.07" r="5"/>
+<circle cx="234.00" cy="85.94" r="5"/>
+<circle cx="323.00" cy="132.84" r="5"/>
+<circle cx="340.80" cy="149.54" r="5"/>
+<circle cx="376.40" cy="196.53" r="5"/>
+<circle cx="394.20" cy="229.87" r="5"/>
+</g>
+<g fill="#fff" stroke="#00625d" stroke-width="2"><circle cx="56" cy="65" r="4"/><circle cx="412" cy="273" r="4"/></g>
+<g text-anchor="end"><text x="44" y="70">1</text><text x="44" y="174">0.5</text><text x="44" y="278">0</text></g>
+<g text-anchor="middle">
+<text x="56.00" y="297">1</text>
+<text x="145.00" y="297">1.25</text>
+<text x="234.00" y="297">1.5</text>
+<text x="323.00" y="297">1.75</text>
+<text x="412.00" y="297">2</text>
+<text x="234" y="328" font-weight="600">Order γ</text></g></g>
+</svg>
+<figcaption>Curvature on the vertical axis. The shaded region contains the infinite-mode limit. Dots show finite computations and open circles mark the endpoints of the range.</figcaption>
+</figure></section>
+<section><h2>One contribution survives every cutoff</h2>
+<p>The covariance matrix comes from taking partial sums of a sequence of increments. Each interval of consecutive increments contributes a nonnegative term. The very first increment appears in every sum, so its contribution gives the same lower bound at every cutoff.</p>
+<p style="margin-top:1em">This addresses <a href="https://arxiv.org/pdf/2602.19192v2#page=9">Conjecture 5.7 of Fontes</a>. The power kernel has the shape described by <a href="https://doi.org/10.3390/fractalfract6110620">Mishura, Ralchenko and Schilling</a>. Section 4 gives a different, generally weaker bound when both positive and negative frequencies are present.</p></section>
+<section id="verify"><h2>What the proof files establish</h2>
+<p>Lean 4 proves the two bounds on the infimum, positivity of the denominator and convergence of the complex cutoff infima to the same positive number. The endpoint asymptotic, the interpretation in terms of the generator and the result for mixed signs are proved in the paper. Numerical examples check the formulas at selected orders.</p>
+<p><a href="https://github.com/FivefoldLantern/fractional-curvature">Reproduction instructions</a> · <a href="https://github.com/FivefoldLantern/fractional-curvature/blob/main/paper/fractional-curvature.tex">LaTeX source</a> · <a href="https://github.com/FivefoldLantern/fractional-curvature/issues">Report an error or earlier result</a></p></section>
+<section id="cite"><h2>Cite this preprint</h2>
+<p>Anonymous (2026). <cite>A uniform curvature bound for the fractional Laplacian on the circle</cite>. Preprint.</p>
+<div class="actions"><a href="citation.bib" class="control"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 5H4v14h3m10 0h3V5h-3m-8 4h6m-6 6h6"/></svg>Download BibTeX</a><a href="https://github.com/FivefoldLantern/fractional-curvature/blob/main/CITATION.cff" class="control"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6m-4-15-4 18"/></svg>Citation metadata</a></div></section>
+</main><footer><div class="wrap"><a href="../../index.html" class="brand"><img src="../../mark.svg" alt="" width="26" height="26">Fivefold Lantern</a><a href="https://github.com/FivefoldLantern/fractional-curvature/issues">Corrections and prior work</a></div></footer>
+</body></html>

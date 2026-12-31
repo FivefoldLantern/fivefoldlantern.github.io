@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seven dimensions for binary nilpotent matrices of size five and rank three</title>
+<meta name="description" content="Exactly 128 matrices fit in an affine family of this kind. Two exhaustive searches rule out an eighth independent parameter.">
+<link rel="canonical" href="https://fivefoldlantern.github.io/papers/nilpotent-flats/">
+<link rel="icon" type="image/svg+xml" href="../../mark.svg">
+<link rel="stylesheet" href="../../style.css">
+<meta property="og:title" content="Seven dimensions for binary nilpotent matrices of size five and rank three">
+<meta property="og:description" content="Exactly 128 matrices fit in an affine family of this kind. Two exhaustive searches rule out an eighth independent parameter.">
+<meta property="og:url" content="https://fivefoldlantern.github.io/papers/nilpotent-flats/">
+<meta property="og:site_name" content="Fivefold Lantern">
+<meta property="og:type" content="article">
+<meta name="citation_title" content="Seven dimensions for binary nilpotent matrices of size five and rank three">
+<meta name="citation_author" content="Anonymous">
+<meta name="citation_publication_date" content="2026/12/31">
+<meta name="citation_pdf_url" content="https://fivefoldlantern.github.io/papers/nilpotent-flats/nilpotent-flats.pdf">
+<meta name="citation_abstract_html_url" content="https://fivefoldlantern.github.io/papers/nilpotent-flats/">
+<meta name="citation_language" content="en">
+<meta name="citation_keywords" content="linear algebra, nilpotent matrices, affine spaces, constant rank, binary field">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "name": "Seven dimensions for binary nilpotent matrices of size five and rank three", "headline": "Seven dimensions for binary nilpotent matrices of size five and rank three", "author": {"@type": "Person", "name": "Anonymous"}, "datePublished": "2026-12-31", "inLanguage": "en", "url": "https://fivefoldlantern.github.io/papers/nilpotent-flats/", "abstract": "Over the field with two elements, the largest affine space of five-by-five nilpotent matrices of constant rank three has dimension seven. This answers the question in Section 10.2 of a preprint by J. Nicolas. We reduce the upper bound to a finite search for a common linear map. Two implementations exclude every candidate, without assuming a common kernel vector or a common hyperplane containing all images.", "creativeWorkStatus": "Preprint", "keywords": ["linear algebra", "nilpotent matrices", "affine spaces", "constant rank", "binary field"], "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://fivefoldlantern.github.io/papers/nilpotent-flats/nilpotent-flats.pdf"}, "isRelatedTo": "https://github.com/FivefoldLantern/nilpotent-flats", "citation": ["https://doi.org/10.5281/zenodo.24448224", "https://doi.org/10.1016/j.laa.2026.08.015"]}</script>
+</head><body>
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="wrap mast"><a class="brand" href="../../index.html"><img src="../../mark.svg" alt="" width="38" height="38">Fivefold Lantern</a>
+<nav aria-label="Site"><a href="../../index.html#papers">Papers</a><a href="../../index.html#about">About</a><a href="https://github.com/FivefoldLantern">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav></div></header>
+<main id="main" class="reader">
+<div class="paper-head">
+<a href="../../index.html#papers" class="back">All papers</a>
+<h1>Seven dimensions for binary nilpotent matrices of size five and rank three</h1>
+<p class="byline"><span>Anonymous</span><time datetime="2026-12-31">31 December 2026</time><span>Preprint</span></p>
+<div class="actions"><a href="nilpotent-flats.pdf" class="control fill"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 13h6M9 17h4"/></svg>Read PDF · 6 pages</a><a href="https://github.com/FivefoldLantern/nilpotent-flats/blob/main/search.cpp" class="control"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6m-4-15-4 18"/></svg>Search code</a><a href="citation.bib" class="control"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 5H4v14h3m10 0h3V5h-3m-8 4h6m-6 6h6"/></svg>BibTeX</a></div></div>
+<section><h2>Abstract</h2><p class="abstract">Over the field with two elements, the largest affine space of five-by-five nilpotent matrices of constant rank three has dimension seven. This answers the question in Section 10.2 of a preprint by J. Nicolas. We reduce the upper bound to a finite search for a common linear map. Two implementations exclude every candidate, without assuming a common kernel vector or a common hyperplane containing all images.</p></section>
+<aside class="notice"><strong>Review status.</strong> AI tools generated the argument, manuscript and code. Human mathematical review and peer review are pending.</aside>
+<section>
+<h2>How seven parameters fit</h2>
+<p>Each letter can be zero or one. Exactly one of <i>t</i> and 1 + <i>t</i> is nonzero. So columns two and three together contribute one dimension, whatever the value of <i>a</i>. Columns four and five each add a new pivot.</p>
+<figure class="board-fig">
+<svg class="board" viewBox="0 0 320 206" role="img" aria-label="Strictly upper triangular matrix with first superdiagonal t, one plus t, one, one. The six remaining entries above this diagonal are free.">
+<path d="M27 8H13V198H27 M293 8H307V198H293" fill="none" stroke="#29475c" stroke-width="2.3"/>
+<g text-anchor="middle" font-family="Georgia,serif" font-size="23" fill="#607483">
+<text x="48" y="34">0</text>
+<text x="48" y="72">0</text><text x="102" y="72">0</text>
+<text x="48" y="110">0</text><text x="102" y="110">0</text><text x="160" y="110">0</text>
+<text x="48" y="148">0</text><text x="102" y="148">0</text><text x="160" y="148">0</text><text x="218" y="148">0</text>
+<text x="48" y="186">0</text><text x="102" y="186">0</text><text x="160" y="186">0</text><text x="218" y="186">0</text><text x="272" y="186">0</text>
+<g fill="#006960" font-weight="bold">
+<text x="102" y="34"><tspan style="font-style:italic">t</tspan></text>
+<text x="160" y="72">1 + <tspan style="font-style:italic">t</tspan></text>
+<text x="218" y="110">1</text><text x="272" y="148">1</text>
+</g>
+<g fill="#162f44" style="font-style:italic">
+<text x="160" y="34">a</text><text x="218" y="34">b</text><text x="272" y="34">c</text>
+<text x="218" y="72">d</text><text x="272" y="72">e</text><text x="272" y="110">f</text>
+</g></g></svg>
+<figcaption>The 128 matrices in <a href="https://doi.org/10.5281/zenodo.24448224">Nicolas’s example</a> all have rank three. Their fifth powers vanish because every entry on or below the diagonal is zero.</figcaption>
+</figure>
+</section>
+<section>
+<h2>Why an eighth parameter fails</h2>
+<p>Fix a nonzero vector and group matrices by its image. Within a group, project each matrix onto a four-by-four corner. The missing row can often be chosen in several ways. Affine structure requires a single linear rule for how that row changes when the corner changes, valid in every group.</p>
+<table>
+<caption>Candidate tuples surviving each test</caption>
+<thead><tr><th scope="col">Condition</th><th scope="col">Tuples</th></tr></thead>
+<tbody>
+<tr><td>Rows exist at every corner</td><td>1,328</td></tr>
+<tr><td>A linear rule works for the zero image</td><td>592</td></tr>
+<tr><td>One rule works for all images</td><td>0</td></tr>
+</tbody>
+</table>
+<p>Each tuple records a starting corner and three subspaces. Every hypothetical eight-dimensional family gives such a tuple. The last test excludes all of them.</p>
+</section>
+<section id="verify"><h2>What the proof files establish</h2>
+<p>Lean 4 verifies that a hypothetical eight-dimensional family yields the required shared linear map. The Jordan representatives are justified in the paper. Two C++17 programs carry out the finite exclusion separately from Lean. Both give the same counts at each stage.</p>
+<p><a href="https://github.com/FivefoldLantern/nilpotent-flats">Reproduction instructions</a> · <a href="https://github.com/FivefoldLantern/nilpotent-flats/blob/main/paper/nilpotent-flats.tex">LaTeX source</a> · <a href="https://github.com/FivefoldLantern/nilpotent-flats/issues">Report an error or earlier result</a></p></section>
+<section id="cite"><h2>Cite this preprint</h2>
+<p>Anonymous (2026). <cite>Seven dimensions for binary nilpotent matrices of size five and rank three</cite>. Preprint.</p>
+<div class="actions"><a href="citation.bib" class="control"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 5H4v14h3m10 0h3V5h-3m-8 4h6m-6 6h6"/></svg>Download BibTeX</a><a href="https://github.com/FivefoldLantern/nilpotent-flats/blob/main/CITATION.cff" class="control"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6m-4-15-4 18"/></svg>Citation metadata</a></div></section>
+</main><footer><div class="wrap"><a href="../../index.html" class="brand"><img src="../../mark.svg" alt="" width="26" height="26">Fivefold Lantern</a><a href="https://github.com/FivefoldLantern/nilpotent-flats/issues">Corrections and prior work</a></div></footer>
+</body></html>

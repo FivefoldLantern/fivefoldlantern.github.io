@@ -2,8 +2,11 @@
 
 [Research homepage](https://fivefoldlantern.github.io/) · [Preprints](https://fivefoldlantern.github.io/#papers)
 
-Fivefold Lantern is an independent, pseudonymous project in discrete mathematics. AI tools generated the manuscripts and proofs. Each article describes the scope of its Lean 4 verification. Human mathematical review and peer review are pending.
+Fivefold Lantern is an independent, pseudonymous project in mathematics and quantum information. AI tools generated the manuscripts and proofs. Each article describes the scope of its Lean 4 verification. Human mathematical review and peer review are pending.
 
+- [Seven dimensions for binary nilpotent matrices of size five and rank three](https://fivefoldlantern.github.io/papers/nilpotent-flats/)
+- [A counterexample to the quantitative conjecture on qubit source placement](https://fivefoldlantern.github.io/papers/qubit-placement/)
+- [A uniform curvature bound for the fractional Laplacian on the circle](https://fivefoldlantern.github.io/papers/fractional-curvature/)
 - [Demand four on the square grid: exact broadcast densities and two counterexamples](https://fivefoldlantern.github.io/papers/demand-four/)
 - [The (4,4) broadcast density of the truncated square tiling](https://fivefoldlantern.github.io/papers/broadcast-density/)
 - [Winning openings for LinkStones on four-row rectangles](https://fivefoldlantern.github.io/papers/linkstones-four-rows/)
