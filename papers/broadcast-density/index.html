@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The (4,4) broadcast density of the truncated square tiling</title>
-<meta name="description" content="Ten towers per 72 vertices attain the optimal density for (4,4) broadcast domination on the truncated square tiling. Read the preprint and inspect the Lean 4 proof.">
+<meta name="description" content="Lean 4 proves that 5/36 is the sharp (4,4) broadcast density on the truncated square tiling and verifies the ten-tower pattern and local counts.">
 <link rel="canonical" href="https://fivefoldlantern.github.io/papers/broadcast-density/">
 <link rel="icon" type="image/svg+xml" href="../../mark.svg">
 <link rel="stylesheet" href="../../style.css">
 <meta property="og:title" content="The (4,4) broadcast density of the truncated square tiling">
-<meta property="og:description" content="Ten towers per 72 vertices attain the optimal density for (4,4) broadcast domination on the truncated square tiling. Read the preprint and inspect the Lean 4 proof.">
+<meta property="og:description" content="Lean 4 proves that 5/36 is the sharp (4,4) broadcast density on the truncated square tiling and verifies the ten-tower pattern and local counts.">
 <meta property="og:url" content="https://fivefoldlantern.github.io/papers/broadcast-density/">
 <meta property="og:site_name" content="Fivefold Lantern">
 <meta property="og:type" content="article">
@@ -31,10 +31,10 @@
 <a href="../../index.html#papers" class="back">All papers</a>
 <h1>The (4,4) broadcast density of the truncated square tiling</h1>
 <p class="byline"><span>Anonymous</span><time datetime="2026-12-30">30 December 2026</time><span>Preprint</span></p>
-<div class="actions"><a href="broadcast.pdf" class="control fill"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 13h6M9 17h4"/></svg>Read PDF · 10 pages</a><a href="https://github.com/FivefoldLantern/broadcast-density/blob/main/formal/Broadcast.lean" class="control "><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6m-4-15-4 18"/></svg>Lean theorem</a><a href="citation.bib" class="control "><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 5H4v14h3m10 0h3V5h-3m-8 4h6m-6 6h6"/></svg>BibTeX</a></div>
+<div class="actions"><a href="broadcast.pdf" class="control fill"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 13h6M9 17h4"/></svg>Read PDF · 10 pages</a><a href="https://github.com/FivefoldLantern/broadcast-density/blob/21d182be853448e2f1138f8d32545ea2dec9e9f1/formal/Broadcast.lean" class="control"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6m-4-15-4 18"/></svg>Lean 4 proof</a><a href="citation.bib" class="control "><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 5H4v14h3m10 0h3V5h-3m-8 4h6m-6 6h6"/></svg>BibTeX</a></div>
 </div>
 <section><h2>Abstract</h2><p class="abstract">A tower of strength four supplies four units of signal at its location and one unit less for each step of graph distance, down to zero. We show that the minimum tower density needed to supply at least four units to every vertex of the infinite truncated square tiling is 5/36. A periodic set with ten towers per 72 vertices attains this density. For the lower bound we construct an integer polynomial on 28 local occupancy variables. Its nonlinear terms cancel under translation, and a finite calculation verifies the required inequality at each square. The lower bound holds without a periodicity assumption. For demands two and three we obtain upper bounds of 1/10 and 1/8, respectively. We formalize the three bounds and attainment of the minimum for demand four in Lean 4.</p></section>
-<aside class="notice"><strong>Review status.</strong> AI tools generated the argument, manuscript, code and Lean formalization. Lean 4 checked Theorem 1.1. Human review and peer review are pending. The paper makes no claim of priority.</aside>
+<aside class="notice"><strong>Review status.</strong> AI tools generated the manuscript, proofs and code. Human mathematical review and peer review are pending. The paper makes no claim of priority. The <a href="#verify">Lean 4 verification</a> includes work completed after the PDF appeared.</aside>
 <section id="pattern"><h2>One period of the optimal pattern</h2>
 <p>Each filled vertex is a tower. Its signal falls by one unit per edge, from four at the tower to zero at distance four. The drawing omits edges that cross the boundary. The totals include towers in adjacent copies of the block.</p>
 <figure class="explore">
@@ -55,10 +55,11 @@
 <tr><th scope="row">4</th><td>1/6</td><td><strong>Exactly 5/36</strong></td></tr></tbody></table>
 <p><a href="https://doi.org/10.1007/s40687-026-00623-0">Cervantes and Harris</a> proposed the three earlier patterns in Figure 25. <a href="https://doi.org/10.5281/zenodo.25299598">Bakhodirkhodzhaev</a> verified them in Theorem 8. This preprint improves the three upper bounds and proves optimality for demand four.</p>
 </section>
-<section><h2>Reproduce the proof</h2>
-<p>The <a href="https://github.com/FivefoldLantern/broadcast-density/blob/main/formal/Broadcast.lean">formal statement</a> uses arbitrary sets of vertices. The <a href="https://github.com/FivefoldLantern/broadcast-density/tree/main/formal">Lean instructions</a> cover the build, axiom audit and kernel replay. The <a href="https://github.com/FivefoldLantern/broadcast-density#reproduce-the-calculations">Python programs</a> check the finite calculations separately.</p>
-<p><a href="https://github.com/FivefoldLantern/broadcast-density/blob/main/paper/broadcast.tex">LaTeX source</a> &nbsp; &middot; &nbsp; <a href="https://github.com/FivefoldLantern/broadcast-density/issues">Report an error or earlier result</a></p>
-</section>
+<section id="verify"><h2>What Lean 4 checks</h2>
+<p>The <a href="https://github.com/FivefoldLantern/broadcast-density/blob/21d182be853448e2f1138f8d32545ea2dec9e9f1/formal/Broadcast.lean">density theorem</a> applies to arbitrary sets of towers. It proves that the repeating pattern attains 5/36 and that every feasible set has lower density at least 5/36, even when its density has no limit.</p>
+<p>The <a href="https://github.com/FivefoldLantern/broadcast-density/blob/21d182be853448e2f1138f8d32545ea2dec9e9f1/formal/Census.lean">local count</a> finds 267,598,488 feasible assignments. Exactly 344 attain the minimum of the local polynomial. These counts concern a 28-vertex neighborhood. The <a href="https://github.com/FivefoldLantern/broadcast-density/blob/21d182be853448e2f1138f8d32545ea2dec9e9f1/formal/CensusTables.lean">table and figure checks</a> also verify the tower coordinates and numerical comparisons. For demands two and three, the results are upper bounds.</p>
+<p>The <a href="https://github.com/FivefoldLantern/broadcast-density/tree/21d182be853448e2f1138f8d32545ea2dec9e9f1#reproduce-the-calculations">Python checks</a> reproduce the finite calculations independently.</p>
+<p><a href="https://github.com/FivefoldLantern/broadcast-density/tree/21d182be853448e2f1138f8d32545ea2dec9e9f1/formal">Reproduction instructions</a> · <a href="https://github.com/FivefoldLantern/broadcast-density/blob/main/paper/broadcast.tex">LaTeX source</a> · <a href="https://github.com/FivefoldLantern/broadcast-density/issues">Report an error or earlier result</a></p></section>
 <section id="cite"><h2>Cite this preprint</h2>
 <p>Anonymous (2026). <cite>The (4,4) broadcast density of the truncated square tiling</cite>. Preprint with a Lean 4 proof.</p>
 <div class="actions"><a href="citation.bib" class="control "><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 5H4v14h3m10 0h3V5h-3m-8 4h6m-6 6h6"/></svg>Download BibTeX</a><a href="https://github.com/FivefoldLantern/broadcast-density/blob/main/CITATION.cff" class="control "><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>Citation metadata</a></div></section>

@@ -2,7 +2,7 @@
 
 [Research homepage](https://fivefoldlantern.github.io/) · [Preprints](https://fivefoldlantern.github.io/#papers)
 
-Fivefold Lantern is an independent, pseudonymous project in mathematics and quantum information. AI tools generated the manuscripts and proofs. Each article describes the scope of its Lean 4 verification. Human mathematical review and peer review are pending.
+Fivefold Lantern is an independent, pseudonymous project in mathematics and quantum information. Each article links to the Lean 4 proofs for the results it describes, including the additional checks completed after the original PDF appeared. AI tools generated the manuscripts, proofs and code. Human mathematical review and peer review are pending.
 
 - [Seven dimensions for binary nilpotent matrices of size five and rank three](https://fivefoldlantern.github.io/papers/nilpotent-flats/)
 - [A counterexample to the quantitative conjecture on qubit source placement](https://fivefoldlantern.github.io/papers/qubit-placement/)

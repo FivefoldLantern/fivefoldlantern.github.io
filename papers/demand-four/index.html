@@ -3,12 +3,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Demand four on the square grid: exact broadcast densities and two counterexamples</title>
-<meta name="description" content="One tower per 34 sites suffices at strength six. We determine the minimum for every strength and disprove two stabilization conjectures.">
+<meta name="description" content="Lean 4 proves the exact demand-four broadcast densities on the square grid, classifies periodic minimizers for strengths ≥ 6 and verifies both counterexamples.">
 <link rel="canonical" href="https://fivefoldlantern.github.io/papers/demand-four/">
 <link rel="icon" type="image/svg+xml" href="../../mark.svg">
 <link rel="stylesheet" href="../../style.css">
 <meta property="og:title" content="Demand four on the square grid: exact broadcast densities and two counterexamples">
-<meta property="og:description" content="One tower per 34 sites suffices at strength six. We determine the minimum for every strength and disprove two stabilization conjectures.">
+<meta property="og:description" content="Lean 4 proves the exact demand-four broadcast densities on the square grid, classifies periodic minimizers for strengths ≥ 6 and verifies both counterexamples.">
 <meta property="og:url" content="https://fivefoldlantern.github.io/papers/demand-four/">
 <meta property="og:site_name" content="Fivefold Lantern">
 <meta property="og:type" content="article">
@@ -29,9 +29,9 @@
 <a href="../../index.html#papers" class="back">All papers</a>
 <h1>Demand four on the square grid: exact broadcast densities and two counterexamples</h1>
 <p class="byline"><span>Anonymous</span><time datetime="2026-12-31">31 December 2026</time><span>Preprint</span></p>
-<div class="actions"><a href="demand-four.pdf" class="control fill"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 13h6M9 17h4"/></svg>Read PDF · 9 pages</a><a href="https://github.com/FivefoldLantern/demand-four/blob/main/formal/Lattice.lean" class="control"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6m-4-15-4 18"/></svg>Lean proof</a><a href="citation.bib" class="control"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 5H4v14h3m10 0h3V5h-3m-8 4h6m-6 6h6"/></svg>BibTeX</a></div></div>
+<div class="actions"><a href="demand-four.pdf" class="control fill"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 13h6M9 17h4"/></svg>Read PDF · 9 pages</a><a href="https://github.com/FivefoldLantern/demand-four/blob/942cb036e897e5a3173cb90dcff0311cd59ec102/formal/AllClaims.lean" class="control"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6m-4-15-4 18"/></svg>Lean 4 proof</a><a href="citation.bib" class="control"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 5H4v14h3m10 0h3V5h-3m-8 4h6m-6 6h6"/></svg>BibTeX</a></div></div>
 <section><h2>Abstract</h2><p class="abstract">A tower supplies its full strength at its site and loses one unit per step until its signal reaches zero. How sparse can the towers be if every site must receive four units? The least density is 2/3 at strength two, 2/9 at strength three and 1 / (2(t − 2)² + 2) at every strength t ≥ 4. For t ≥ 6 we also classify all doubly periodic minimizers. A single tilted square lattice yields counterexamples to two conjectures of Herrman and van Hintum, one on the grid and one in the plane.</p></section>
-<aside class="notice"><strong>Review status.</strong> AI tools generated the argument, manuscript and code. Human mathematical review and peer review are pending.</aside>
+<aside class="notice"><strong>Review status.</strong> AI tools generated the manuscript, proofs and code. Human mathematical review and peer review are pending. The <a href="#verify">Lean 4 verification</a> includes work completed after the PDF appeared.</aside>
 <section id="pattern"><h2>One tower per 34 sites</h2>
 <p>At strength six the square has sides (5, 3) and (−3, 5). Its area is 5² + 3² = 34. Each corner tower belongs to four neighboring squares, so one square accounts for one tower.</p>
 <figure class="explore">
@@ -52,9 +52,11 @@
 <section><h2>Why the proposed equality fails</h2>
 <p>Does adding one unit of strength exactly compensate for raising the required signal from two to four? For every starting strength s ≥ 3, the new minimum is strictly smaller. Section 2 proves this by counting the signal a single tower can supply. The same construction works in the continuous plane after rescaling.</p>
 <p>These are Conjectures 8 and 11 in the <a href="https://doi.org/10.1016/j.dam.2020.11.014">published article</a>. The latter is numbered 12 in the <a href="https://arxiv.org/abs/1912.11560">author version</a>.</p></section>
-<section id="verify"><h2>What the proof files establish</h2>
-<p>Lean 4 proves the discrete counterexample in Theorem 1.2 for every s ≥ 3. It also checks the covering and a numerical inequality for the continuous case. The area limit is proved in the article. The exact density and classification in Theorem 1.1 use mathematical arguments and a separate Python check of finite certificates.</p>
-<p><a href="https://github.com/FivefoldLantern/demand-four">Reproduction instructions</a> · <a href="https://github.com/FivefoldLantern/demand-four/blob/main/paper/demand-four.tex">LaTeX source</a> · <a href="https://github.com/FivefoldLantern/demand-four/issues">Report an error or earlier result</a></p></section>
+<section id="verify"><h2>What Lean 4 checks</h2>
+<p>Lean proves the <a href="https://github.com/FivefoldLantern/demand-four/blob/942cb036e897e5a3173cb90dcff0311cd59ec102/formal/Theorems.lean">exact densities</a> in Theorem 1.1 and classifies all doubly periodic minimizers for strengths of at least six. It also proves <a href="https://github.com/FivefoldLantern/demand-four/blob/942cb036e897e5a3173cb90dcff0311cd59ec102/formal/Conclusions.lean">both strict inequalities</a> in Theorem 1.2, including the <a href="https://github.com/FivefoldLantern/demand-four/blob/942cb036e897e5a3173cb90dcff0311cd59ec102/formal/PlaneDensity.lean">density limit in the plane</a>.</p>
+<p>A <a href="https://github.com/FivefoldLantern/demand-four/blob/942cb036e897e5a3173cb90dcff0311cd59ec102/formal/Standard.lean">standard pattern</a> attains the optimum exactly when the strength is even and at least four. The <a href="https://github.com/FivefoldLantern/demand-four/blob/942cb036e897e5a3173cb90dcff0311cd59ec102/formal/AllClaims.lean">integer checks</a> reproduce the three search counts in Table 1, including pruned nodes.</p>
+<p>On the truncated square tiling in Appendix A, the <a href="https://github.com/FivefoldLantern/demand-four/blob/942cb036e897e5a3173cb90dcff0311cd59ec102/formal/OctagonBounds.lean">two constructions</a> give upper bounds of 15/62 and 13/108. Whether these bounds are sharp remains open in this paper. The <a href="https://github.com/FivefoldLantern/demand-four/blob/942cb036e897e5a3173cb90dcff0311cd59ec102/verify.py">Python checker</a> provides a separate computation.</p>
+<p><a href="https://github.com/FivefoldLantern/demand-four/tree/942cb036e897e5a3173cb90dcff0311cd59ec102">Reproduction instructions</a> · <a href="https://github.com/FivefoldLantern/demand-four/blob/main/paper/demand-four.tex">LaTeX source</a> · <a href="https://github.com/FivefoldLantern/demand-four/issues">Report an error or earlier result</a></p></section>
 <section id="cite"><h2>Cite this preprint</h2>
 <p>Anonymous (2026). <cite>Demand four on the square grid: exact broadcast densities and two counterexamples</cite>. Preprint.</p>
 <div class="actions"><a href="citation.bib" class="control"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 5H4v14h3m10 0h3V5h-3m-8 4h6m-6 6h6"/></svg>Download BibTeX</a><a href="https://github.com/FivefoldLantern/demand-four/blob/main/CITATION.cff" class="control"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6m-4-15-4 18"/></svg>Citation metadata</a></div></section>

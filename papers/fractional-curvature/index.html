@@ -3,12 +3,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A uniform curvature bound for the fractional Laplacian on the circle</title>
-<meta name="description" content="The first increment gives a positive lower bound for every number of positive Fourier modes, answering a conjecture of Fontes.">
+<meta name="description" content="Lean 4 proves uniform positivity on positive Fourier modes, linear decay near order two and the mixed-frequency bounds. Three 300-mode examples have certified intervals.">
 <link rel="canonical" href="https://fivefoldlantern.github.io/papers/fractional-curvature/">
 <link rel="icon" type="image/svg+xml" href="../../mark.svg">
 <link rel="stylesheet" href="../../style.css">
 <meta property="og:title" content="A uniform curvature bound for the fractional Laplacian on the circle">
-<meta property="og:description" content="The first increment gives a positive lower bound for every number of positive Fourier modes, answering a conjecture of Fontes.">
+<meta property="og:description" content="Lean 4 proves uniform positivity on positive Fourier modes, linear decay near order two and the mixed-frequency bounds. Three 300-mode examples have certified intervals.">
 <meta property="og:url" content="https://fivefoldlantern.github.io/papers/fractional-curvature/">
 <meta property="og:site_name" content="Fivefold Lantern">
 <meta property="og:type" content="article">
@@ -29,9 +29,9 @@
 <a href="../../index.html#papers" class="back">All papers</a>
 <h1>A uniform curvature bound for the fractional Laplacian on the circle</h1>
 <p class="byline"><span>Anonymous</span><time datetime="2026-12-31">31 December 2026</time><span>Preprint</span></p>
-<div class="actions"><a href="fractional-curvature.pdf" class="control fill"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 13h6M9 17h4"/></svg>Read PDF · 5 pages</a><a href="https://github.com/FivefoldLantern/fractional-curvature/blob/main/formal/Curvature.lean" class="control"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6m-4-15-4 18"/></svg>Lean proof</a><a href="citation.bib" class="control"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 5H4v14h3m10 0h3V5h-3m-8 4h6m-6 6h6"/></svg>BibTeX</a></div></div>
+<div class="actions"><a href="fractional-curvature.pdf" class="control fill"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 13h6M9 17h4"/></svg>Read PDF · 5 pages</a><a href="https://github.com/FivefoldLantern/fractional-curvature/blob/865e39915ccf4df7852a35ca75925223801acede/formal/Curvature.lean" class="control"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6m-4-15-4 18"/></svg>Lean 4 proof</a><a href="citation.bib" class="control"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 5H4v14h3m10 0h3V5h-3m-8 4h6m-6 6h6"/></svg>BibTeX</a></div></div>
 <section><h2>Abstract</h2><p class="abstract">For orders strictly between one and two, we prove that the curvature of the fractional Laplacian on positive Fourier modes stays positive as the number of modes grows. The optimal value decays linearly as the order approaches two. We also give a positive bound for arbitrary Fourier modes on a torus of any dimension.</p></section>
-<aside class="notice"><strong>Review status.</strong> AI tools generated the argument, manuscript and code. Human mathematical review and peer review are pending.</aside>
+<aside class="notice"><strong>Review status.</strong> AI tools generated the manuscript, proofs and code. Human mathematical review and peer review are pending. The <a href="#verify">Lean 4 verification</a> includes work completed after the PDF appeared.</aside>
 <section id="bounds"><h2>What happens near order two?</h2>
 <p>Adding more Fourier modes gives the curvature more room to fall. For every fixed order γ between 1 and 2, the lower bound 2 − 2<sup>γ−1</sup> holds however many modes are used. Two modes already give an upper bound that falls to zero at the same linear rate as γ approaches 2.</p>
 <figure class="explore">
@@ -70,9 +70,11 @@
 <section><h2>One contribution survives every cutoff</h2>
 <p>The covariance matrix comes from taking partial sums of a sequence of increments. Each interval of consecutive increments contributes a nonnegative term. The very first increment appears in every sum, so its contribution gives the same lower bound at every cutoff.</p>
 <p style="margin-top:1em">This addresses <a href="https://arxiv.org/pdf/2602.19192v2#page=9">Conjecture 5.7 of Fontes</a>. The power kernel has the shape described by <a href="https://doi.org/10.3390/fractalfract6110620">Mishura, Ralchenko and Schilling</a>. Section 4 gives a different, generally weaker bound when both positive and negative frequencies are present.</p></section>
-<section id="verify"><h2>What the proof files establish</h2>
-<p>Lean 4 proves the two bounds on the infimum, positivity of the denominator and convergence of the complex cutoff infima to the same positive number. The endpoint asymptotic, the interpretation in terms of the generator and the result for mixed signs are proved in the paper. Numerical examples check the formulas at selected orders.</p>
-<p><a href="https://github.com/FivefoldLantern/fractional-curvature">Reproduction instructions</a> · <a href="https://github.com/FivefoldLantern/fractional-curvature/blob/main/paper/fractional-curvature.tex">LaTeX source</a> · <a href="https://github.com/FivefoldLantern/fractional-curvature/issues">Report an error or earlier result</a></p></section>
+<section id="verify"><h2>What Lean 4 checks</h2>
+<p>For each fixed order 1 &lt; γ &lt; 2, the <a href="https://github.com/FivefoldLantern/fractional-curvature/blob/865e39915ccf4df7852a35ca75925223801acede/formal/Curvature.lean">main theorem</a> proves that the finite cutoffs converge to a positive limit. It bounds that limit between (2 − γ) ln 2 and 8(2 − γ) ln 2. The bounds establish linear decay as γ approaches two.</p>
+<p>The proof of <a href="https://github.com/FivefoldLantern/fractional-curvature/blob/865e39915ccf4df7852a35ca75925223801acede/formal/Signed/Schur.lean">Proposition 4.1</a> allows frequencies of both signs. The <a href="https://github.com/FivefoldLantern/fractional-curvature/blob/865e39915ccf4df7852a35ca75925223801acede/formal/Signed/Polynomial.lean">pointwise result</a> treats trigonometric polynomials, and the <a href="https://github.com/FivefoldLantern/fractional-curvature/blob/865e39915ccf4df7852a35ca75925223801acede/formal/Signed/Cauchy.lean">circle calculation</a> gives the constant one at order one.</p>
+<p>Lean gives <a href="https://github.com/FivefoldLantern/fractional-curvature/blob/865e39915ccf4df7852a35ca75925223801acede/formal/Signed/Examples.lean">certified intervals</a> for the three 300-mode examples in the paper, at γ = 1.5, 1.8 and 1.99. These intervals verify the reported rounding. The six dots in the plot above illustrate a separate numerical calculation.</p>
+<p><a href="https://github.com/FivefoldLantern/fractional-curvature/tree/865e39915ccf4df7852a35ca75925223801acede">Reproduction instructions</a> · <a href="https://github.com/FivefoldLantern/fractional-curvature/blob/main/paper/fractional-curvature.tex">LaTeX source</a> · <a href="https://github.com/FivefoldLantern/fractional-curvature/issues">Report an error or earlier result</a></p></section>
 <section id="cite"><h2>Cite this preprint</h2>
 <p>Anonymous (2026). <cite>A uniform curvature bound for the fractional Laplacian on the circle</cite>. Preprint.</p>
 <div class="actions"><a href="citation.bib" class="control"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 5H4v14h3m10 0h3V5h-3m-8 4h6m-6 6h6"/></svg>Download BibTeX</a><a href="https://github.com/FivefoldLantern/fractional-curvature/blob/main/CITATION.cff" class="control"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6m-4-15-4 18"/></svg>Citation metadata</a></div></section>

@@ -3,12 +3,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A counterexample to the quantitative conjecture on qubit source placement</title>
-<meta name="description" content="Two noisy channels preserve more negativity for a Bell pair at the endpoint than for any pair prepared at the midpoint.">
+<meta name="description" content="Lean 4 checks a counterexample for two complex qubit channels, the exact certificate, the negativity gap and its stability under perturbations.">
 <link rel="canonical" href="https://fivefoldlantern.github.io/papers/qubit-placement/">
 <link rel="icon" type="image/svg+xml" href="../../mark.svg">
 <link rel="stylesheet" href="../../style.css">
 <meta property="og:title" content="A counterexample to the quantitative conjecture on qubit source placement">
-<meta property="og:description" content="Two noisy channels preserve more negativity for a Bell pair at the endpoint than for any pair prepared at the midpoint.">
+<meta property="og:description" content="Lean 4 checks a counterexample for two complex qubit channels, the exact certificate, the negativity gap and its stability under perturbations.">
 <meta property="og:url" content="https://fivefoldlantern.github.io/papers/qubit-placement/">
 <meta property="og:site_name" content="Fivefold Lantern">
 <meta property="og:type" content="article">
@@ -29,9 +29,9 @@
 <a href="../../index.html#papers" class="back">All papers</a>
 <h1>A counterexample to the quantitative conjecture on qubit source placement</h1>
 <p class="byline"><span>Anonymous</span><time datetime="2026-12-31">31 December 2026</time><span>Preprint</span></p>
-<div class="actions"><a href="qubit-placement.pdf" class="control fill"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 13h6M9 17h4"/></svg>Read PDF · 5 pages</a><a href="https://github.com/FivefoldLantern/qubit-placement/blob/main/formal/Placement.lean" class="control"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6m-4-15-4 18"/></svg>Lean proof</a><a href="citation.bib" class="control"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 5H4v14h3m10 0h3V5h-3m-8 4h6m-6 6h6"/></svg>BibTeX</a></div></div>
+<div class="actions"><a href="qubit-placement.pdf" class="control fill"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 13h6M9 17h4"/></svg>Read PDF · 5 pages</a><a href="https://github.com/FivefoldLantern/qubit-placement/blob/01bae5a6c6524ed13d8a648766ae36653e761d1f/formal/Placement.lean" class="control"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6m-4-15-4 18"/></svg>Lean 4 proof</a><a href="citation.bib" class="control"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 5H4v14h3m10 0h3V5h-3m-8 4h6m-6 6h6"/></svg>BibTeX</a></div></div>
 <section><h2>Abstract</h2><p class="abstract">A Bell pair sent through two qubit channels in series can retain more negativity than any input sent through the same channels in parallel. We give two full-rank Choi matrices with rational real and imaginary parts. A Rayleigh quotient and a certificate for the positive partial transpose relaxation separate the two values by more than one millionth. This disproves Numerical Conjecture 6 of Masajada, Fellous-Asiani and Streltsov. Both placements still transmit entanglement.</p></section>
-<aside class="notice"><strong>Review status.</strong> AI tools generated the argument, manuscript and code. Human mathematical review and peer review are pending.</aside>
+<aside class="notice"><strong>Review status.</strong> AI tools generated the manuscript, proofs and code. Human mathematical review and peer review are pending. The <a href="#verify">Lean 4 verification</a> includes work completed after the PDF appeared.</aside>
 <section>
 <h2>Where the source sits</h2>
 <p>At the endpoint, one qubit stays with Alice while its partner crosses both channels. At the midpoint, each qubit crosses one channel. We keep the same two noise maps throughout.</p>
@@ -65,9 +65,11 @@
 <p>The <a href="https://arxiv.org/html/2506.06089v1">original conjecture</a> predicts the opposite ordering for a semidefinite relaxation. The <a href="https://arxiv.org/abs/2609.18803">feasibility theorem</a> concerns whether any entanglement survives. In our example both configurations preserve some entanglement.</p>
 <p>The appendix prints the entire <a href="https://github.com/FivefoldLantern/qubit-placement/blob/main/certificate.txt">integer certificate</a>. The <a href="https://github.com/FivefoldLantern/qubit-placement/blob/main/verify.py">Python checker</a> needs only the standard library.</p>
 </section>
-<section id="verify"><h2>What the proof files establish</h2>
-<p>The Python program checks the channel matrices, the endpoint vector and the full midpoint certificate using exact arithmetic. Lean 4 proves the gap for the corresponding real matrices. The connection to complex channels, the negativity statement and the perturbation bound are explained in the paper.</p>
-<p><a href="https://github.com/FivefoldLantern/qubit-placement">Reproduction instructions</a> · <a href="https://github.com/FivefoldLantern/qubit-placement/blob/main/paper/qubit-placement.tex">LaTeX source</a> · <a href="https://github.com/FivefoldLantern/qubit-placement/issues">Report an error or earlier result</a></p></section>
+<section id="verify"><h2>What Lean 4 checks</h2>
+<p>The <a href="https://github.com/FivefoldLantern/qubit-placement/blob/01bae5a6c6524ed13d8a648766ae36653e761d1f/formal/Placement.lean">channel comparison</a> uses the two complex channels in the paper. Lean checks that they are valid quantum channels and verifies the strict gap of more than one millionth in the eigenvalue bounds. The <a href="https://github.com/FivefoldLantern/qubit-placement/blob/01bae5a6c6524ed13d8a648766ae36653e761d1f/formal/Corollaries/Certificate.lean">integer certificate</a> supplies the midpoint bound.</p>
+<p>The <a href="https://github.com/FivefoldLantern/qubit-placement/blob/01bae5a6c6524ed13d8a648766ae36653e761d1f/formal/Corollaries/Negativity.lean">negativity corollary</a> compares the endpoint Bell pair with every midpoint input state. Both placements can preserve entanglement. The <a href="https://github.com/FivefoldLantern/qubit-placement/blob/01bae5a6c6524ed13d8a648766ae36653e761d1f/formal/Corollaries/Stability.lean">stability result</a> shows how far each channel may change. The strict ordering persists if the Frobenius norms of the two Choi matrix changes sum to less than 1/3,000,000.</p>
+<p>The <a href="https://github.com/FivefoldLantern/qubit-placement/blob/01bae5a6c6524ed13d8a648766ae36653e761d1f/verify.py">Python checker</a> separately verifies the matrices, endpoint vector and midpoint certificate with exact arithmetic.</p>
+<p><a href="https://github.com/FivefoldLantern/qubit-placement/tree/01bae5a6c6524ed13d8a648766ae36653e761d1f">Reproduction instructions</a> · <a href="https://github.com/FivefoldLantern/qubit-placement/blob/main/paper/qubit-placement.tex">LaTeX source</a> · <a href="https://github.com/FivefoldLantern/qubit-placement/issues">Report an error or earlier result</a></p></section>
 <section id="cite"><h2>Cite this preprint</h2>
 <p>Anonymous (2026). <cite>A counterexample to the quantitative conjecture on qubit source placement</cite>. Preprint.</p>
 <div class="actions"><a href="citation.bib" class="control"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 5H4v14h3m10 0h3V5h-3m-8 4h6m-6 6h6"/></svg>Download BibTeX</a><a href="https://github.com/FivefoldLantern/qubit-placement/blob/main/CITATION.cff" class="control"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6m-4-15-4 18"/></svg>Citation metadata</a></div></section>
