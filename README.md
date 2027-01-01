@@ -1,8 +1,8 @@
 # Fivefold Lantern
 
-[Research homepage](https://fivefoldlantern.github.io/) · [Preprints](https://fivefoldlantern.github.io/#papers)
+[Research homepage](https://fivefoldlantern.github.io/) · [Preprints](https://fivefoldlantern.github.io/#papers) · [About the project](https://fivefoldlantern.github.io/#about)
 
-Fivefold Lantern is an independent, pseudonymous project in mathematics and quantum information. Each article links to the Lean 4 proofs for the results it describes, including the additional checks completed after the original PDF appeared. AI tools generated the manuscripts, proofs and code. Human mathematical review and peer review are pending.
+Fivefold Lantern is an independent, pseudonymous research initiative exploring open problems across disciplines. We combine AI-assisted reasoning with formal verification and reproducible computation. Each paper page explains the scope of the results and links to the evidence.
 
 - [Seven dimensions for binary nilpotent matrices of size five and rank three](https://fivefoldlantern.github.io/papers/nilpotent-flats/)
 - [A counterexample to the quantitative conjecture on qubit source placement](https://fivefoldlantern.github.io/papers/qubit-placement/)
@@ -12,6 +12,8 @@ Fivefold Lantern is an independent, pseudonymous project in mathematics and quan
 - [Winning openings for LinkStones on four-row rectangles](https://fivefoldlantern.github.io/papers/linkstones-four-rows/)
 - [Winning openings in LinkStones on squares and five-row rectangles](https://fivefoldlantern.github.io/papers/linkstones-squares-and-five-rows/)
 
-Each article links to its repository, which contains the sources, proof files and reproduction instructions. Please report corrections or prior work in the relevant repository with the paper title and page or theorem number.
+A human directs the research and decides what to publish. AI tools generated the manuscripts, proofs, and code. The papers are signed Anonymous. Human mathematical review and peer review are pending.
+
+Each paper links to its repository, including Lean 4 proofs added after the original PDF appeared and instructions for reproducing the calculations. Please report corrections or prior work in the relevant repository with the paper title and page or theorem number.
 
 The site is static. Open `index.html` in a browser. Each article links to the original PDF and a BibTeX entry with the article URL.
